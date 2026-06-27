@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Om Jewellers and Enterprises - Premium Billing Software</title>
+
+<!-- jsPDF + AutoTable CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+<!-- QR Code Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- Premium Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===============================================================
+   PREMIUM LUXURY THEME - PURPLE + GOLD
+   =============================================================== */
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins','Segoe UI',sans-serif;}
+
+:root{
+  --bg-grad:linear-gradient(135deg,#1a0033 0%,#3d0066 50%,#1a0033 100%);
+  --card-bg:rgba(255,255,255,0.92);
+  --card-border:rgba(212,175,55,0.4);
+  --text:#1a1a2e;
+  --muted:#555;
+  --purple-1:#4a148c;
+  --purple-2:#6a1b9a;
+  --purple-3:#8e24aa;
+  --purple-dark:#2d0052;
+  --gold-1:#d4af37;
+  --gold-2:#f7d774;
+  --gold-3:#b8860b;
+  --gold-light:#fef3c7;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --warning:#f59e0b;
+  --whatsapp:#25D366;
+  --shadow:0 12px 40px rgba(74,20,140,.35);
+  --gold-shadow:0 8px 24px rgba(212,175,55,.4);
+}
+body.dark{
+  --bg-grad:linear-gradient(135deg,#0a0014 0%,#1a0033 50%,#0a0014 100%);
+  --card-bg:rgba(30,15,50,0.85);
+  --card-border:rgba(212,175,55,0.3);
+  --text:#f1e6ff;
+  --muted:#c4b5d9;
+}
+html,body{min-height:100vh;}
+body{
+  background:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--text);
+  padding:20px;
+  transition:background .5s ease;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%,rgba(212,175,55,.08) 0%,transparent 40%),
+    radial-gradient(circle at 80% 70%,rgba(142,36,170,.15) 0%,transparent 40%);
+  pointer-events:none;z-index:0;
+}
+body > *{position:relative;z-index:1;}
+
+/* ===============================================================
+   NAVBAR
+   =============================================================== */
+.navbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;margin-bottom:25px;
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(254,243,199,.85));
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:2px solid var(--gold-1);
+  border-radius:18px;
+  box-shadow:var(--shadow), inset 0 0 20px rgba(212,175,55,.15);
+  animation:fadeDown .6s ease;
+}
+body.dark .navbar{
+  background:linear-gradient(135deg,rgba(45,0,82,.9),rgba(74,20,140,.7));
+}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;}
+.brand-logo{
+  width:60px;height:60px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold-1),var(--gold-2),var(--gold-3));
+  display:grid;place-items:center;
+  font-size:32px;color:var(--purple-dark);font-weight:700;
+  box-shadow:0 6px 20px rgba(212,175,55,.6), inset 0 -3px 8px rgba(0,0,0,.2);
+  border:2px solid #fff;
+  font-family:'Cinzel',serif;
+}
+.brand-text h1{
+  font-size:1.35rem;font-weight:700;
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(90deg,var(--purple-1),var(--gold-3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:.5px;
+}
+.brand-text small{color:var(--muted);font-size:.78rem;font-style:italic;letter-spacing:1px;}
+body.dark .brand-text h1{
+  background:linear-gradient(90deg,var(--gold-2),var(--gold-1));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.nav-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.toggle-btn{
+  background:linear-gradient(135deg,var(--purple-1),var(--purple-3));
+  color:#fff;border:1px solid var(--gold-1);padding:10px 18px;border-radius:12px;
+  cursor:pointer;font-weight:600;font-size:.85rem;
+  display:flex;align-items:center;gap:6px;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 12px rgba(74,20,140,.4);
+}
+.toggle-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(212,175,55,.5);}
+
+/* ===============================================================
+   MAIN LAYOUT - FORM WIDER THAN PREVIEW
+   =============================================================== */
+.main-container{
+  display:grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap:24px;
+  align-items:start;
+  max-width:1500px;
+  margin:0 auto;
+}
+
+/* Form panel - the dominant column (60-65%) */
+.form-panel{
+  min-width:0;     /* allow grid item to actually shrink */
+}
+
+/* Preview panel - sticky on the right (35-40%) */
+.preview-panel{
+  position:sticky;
+  top:20px;
+  min-width:0;     /* never push the form */
+  max-width:100%;
+  overflow:hidden; /* contain any overflow from receipt */
+}
+
+/* The preview viewport with viewport-height + scroll */
+.receipt-preview{
+  height:calc(100vh - 180px);
+  max-width:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-right:4px;
+}
+
+/* Custom scrollbar */
+.receipt-preview::-webkit-scrollbar{width:8px;}
+.receipt-preview::-webkit-scrollbar-track{background:rgba(74,20,140,.05);border-radius:6px;}
+.receipt-preview::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--purple-1),var(--gold-1));
+  border-radius:6px;
+}
+
+/* Scale receipt DOWN so it always fits its column */
+.receipt-scale{
+  transform:scale(0.8);
+  transform-origin:top center;
+  width:125%;            /* compensate scale (1/0.8 = 1.25) */
+  margin-left:-12.5%;    /* re-center after width compensation */
+}
+
+/* Responsive: stack on smaller screens */
+@media(max-width:1200px){
+  .main-container{
+    grid-template-columns:1fr;
+  }
+  .preview-panel{
+    position:static;
+    overflow:visible;
+  }
+  .receipt-preview{
+    height:auto;
+    overflow:visible;
+    padding-right:0;
+  }
+  .receipt-scale{
+    transform:none;
+    width:100%;
+    margin-left:0;
+  }
+}
+
+/* ===============================================================
+   GLASSMORPHIC CARDS
+   =============================================================== */
+.card{
+  background:var(--card-bg);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--card-border);
+  border-radius:20px;
+  padding:25px;
+  box-shadow:var(--shadow);
+  animation:fadeUp .7s ease;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--gold-1),var(--gold-2),var(--gold-1));
+}
+.card h2{
+  font-size:1.15rem;font-weight:700;margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+  font-family:'Playfair Display',serif;
+  color:var(--purple-1);
+}
+body.dark .card h2{color:var(--gold-2);}
+.card h2::before{
+  content:"";width:6px;height:24px;border-radius:3px;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-3));
+  display:inline-block;
+}
+
+.preview-card{padding:16px;}
+.preview-card.card{overflow:hidden;}
+
+/* ===============================================================
+   FORM ELEMENTS
+   =============================================================== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+.form-grid.three{grid-template-columns:1fr 1fr 1fr;}
+.form-grid.four{grid-template-columns:2fr 2fr 1fr 1fr;}
+@media(max-width:600px){.form-grid,.form-grid.three,.form-grid.four{grid-template-columns:1fr;}}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.field label{
+  font-size:.75rem;font-weight:600;color:var(--purple-1);
+  text-transform:uppercase;letter-spacing:1px;
+}
+body.dark .field label{color:var(--gold-2);}
+.field input,.field select{
+  padding:12px 14px;border-radius:10px;
+  border:1.5px solid rgba(74,20,140,.2);
+  background:rgba(255,255,255,.85);
+  color:var(--text);font-size:.95rem;font-weight:500;
+  transition:.25s;outline:none;
+  width:100%;
+}
+body.dark .field input,body.dark .field select{
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(212,175,55,.25);color:#f1e6ff;
+}
+.field input:focus,.field select:focus{
+  border-color:var(--gold-1);
+  box-shadow:0 0 0 3px rgba(212,175,55,.25);
+  background:#fff;
+}
+body.dark .field input:focus,body.dark .field select:focus{background:rgba(255,255,255,.12);}
+
+/* ===============================================================
+   BUTTONS
+   =============================================================== */
+.btn{
+  padding:13px 20px;border:none;border-radius:12px;cursor:pointer;
+  font-weight:600;font-size:.9rem;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  letter-spacing:.3px;
+  position:relative;overflow:hidden;
+  border:1px solid transparent;
+}
+.btn::before{
+  content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+  transition:left .6s;
+}
+.btn:hover::before{left:100%;}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08);}
+.btn:active{transform:translateY(-1px);}
+.btn-primary{
+  background:linear-gradient(135deg,var(--purple-1),var(--purple-3));
+  box-shadow:0 6px 20px rgba(74,20,140,.45);
+  border-color:var(--gold-1);
+}
+.btn-success{
+  background:linear-gradient(135deg,#16a34a,#22c55e);
+  box-shadow:0 6px 20px rgba(22,163,74,.4);
+}
+.btn-danger{
+  background:linear-gradient(135deg,#dc2626,#ef4444);
+  box-shadow:0 6px 20px rgba(220,38,38,.4);
+}
+.btn-warning{
+  background:linear-gradient(135deg,var(--gold-3),var(--gold-1));
+  color:#fff;
+  box-shadow:0 6px 20px rgba(212,175,55,.5);
+}
+.btn-info{
+  background:linear-gradient(135deg,#0ea5e9,#22d3ee);
+  box-shadow:0 6px 20px rgba(14,165,233,.4);
+}
+.btn-wa{
+  background:linear-gradient(135deg,#128C7E,#25D366);
+  box-shadow:0 6px 20px rgba(37,211,102,.45);
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-1),var(--gold-2),var(--gold-3));
+  color:var(--purple-dark);
+  box-shadow:0 6px 20px rgba(212,175,55,.5);
+  border-color:#fff;
+}
+.btn-sm{padding:7px 12px;font-size:.78rem;border-radius:8px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+
+/* ===============================================================
+   PRODUCT LIST
+   =============================================================== */
+.products-list{margin-top:8px;}
+.product-item{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr auto;
+  align-items:center;gap:10px;
+  padding:13px 16px;margin-bottom:10px;
+  background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(254,243,199,.4));
+  border:1px solid rgba(212,175,55,.3);
+  border-left:4px solid var(--gold-1);
+  border-radius:12px;
+  animation:slideIn .3s ease;
+  transition:.25s;
+}
+.product-item:hover{transform:translateX(4px);box-shadow:0 6px 18px rgba(74,20,140,.15);}
+body.dark .product-item{
+  background:linear-gradient(135deg,rgba(74,20,140,.25),rgba(212,175,55,.08));
+  border-color:rgba(212,175,55,.25);
+}
+.product-item .pname{font-weight:600;color:var(--purple-1);overflow:hidden;text-overflow:ellipsis;}
+body.dark .product-item .pname{color:var(--gold-2);}
+.product-item .ptotal{font-weight:700;color:var(--gold-3);font-size:1.05rem;}
+.product-actions{display:flex;gap:6px;}
+.empty-msg{
+  text-align:center;color:var(--muted);
+  padding:24px;font-style:italic;font-size:.9rem;
+}
+
+/* ===============================================================
+   GRAND TOTAL (Form Side)
+   =============================================================== */
+.grand-total-box{
+  margin-top:15px;padding:20px 24px;
+  background:linear-gradient(135deg,var(--purple-1),var(--purple-3));
+  color:#fff;border-radius:14px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:1.2rem;font-weight:700;
+  box-shadow:0 8px 24px rgba(74,20,140,.4);
+  border:2px solid var(--gold-1);
+  font-family:'Playfair Display',serif;
+  flex-wrap:wrap;gap:10px;
+}
+.grand-total-box span:last-child{
+  color:var(--gold-2);font-size:1.4rem;
+}
+
+/* ===============================================================
+   PREMIUM RECEIPT DESIGN
+   =============================================================== */
+.receipt{
+  background:#fffdf7;
+  color:#1a1a2e;
+  border-radius:16px;
+  padding:32px 28px;
+  font-family:'Poppins',sans-serif;
+  border:3px double var(--gold-1);
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 10px 40px rgba(74,20,140,.2), inset 0 0 0 1px rgba(212,175,55,.3);
+}
+
+.receipt::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(74,20,140,.04) 0, rgba(74,20,140,.04) 35px, transparent 36px),
+    radial-gradient(circle at 15% 25%, transparent 0, transparent 25px, rgba(212,175,55,.05) 26px, rgba(212,175,55,.05) 30px, transparent 31px),
+    radial-gradient(ellipse 30px 18px at 85% 35%, rgba(212,175,55,.06) 0, rgba(212,175,55,.06) 100%, transparent 100%),
+    radial-gradient(circle at 75% 75%, rgba(74,20,140,.05) 0, rgba(74,20,140,.05) 12px, transparent 13px),
+    radial-gradient(circle at 25% 80%, transparent 0, transparent 18px, rgba(212,175,55,.07) 19px, rgba(212,175,55,.07) 24px, transparent 25px),
+    radial-gradient(circle at 50% 50%, rgba(74,20,140,.03) 0, rgba(74,20,140,.03) 60px, transparent 62px);
+  pointer-events:none;z-index:0;
+}
+.receipt::after{
+  content:"ॐ";
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:280px;
+  color:rgba(74,20,140,.035);
+  font-family:'Cinzel',serif;font-weight:700;
+  pointer-events:none;z-index:0;
+}
+.receipt > *{position:relative;z-index:1;}
+
+.receipt-header{
+  text-align:center;
+  padding-bottom:18px;
+  margin-bottom:18px;
+  position:relative;
+}
+.gold-divider{
+  height:3px;
+  background:linear-gradient(90deg,transparent 0%,var(--gold-1) 20%,var(--gold-2) 50%,var(--gold-1) 80%,transparent 100%);
+  margin:10px 0;border-radius:3px;position:relative;
+}
+.gold-divider::before{
+  content:"❖";
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  color:var(--gold-3);background:#fffdf7;
+  padding:0 8px;font-size:14px;
+}
+
+.om-symbol{
+  font-family:'Cinzel',serif;font-size:48px;
+  color:var(--gold-3);line-height:1;margin-bottom:6px;
+  text-shadow:2px 2px 4px rgba(74,20,140,.2);
+}
+.receipt-header h1{
+  font-size:1.7rem;font-family:'Playfair Display',serif;font-weight:800;
+  background:linear-gradient(90deg,var(--purple-1),var(--gold-3),var(--purple-1));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:1px;margin-bottom:4px;
+}
+.shop-tagline{
+  font-size:.72rem;color:var(--gold-3);font-style:italic;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;
+}
+.receipt-header .address{
+  font-size:.82rem;color:#475569;line-height:1.5;margin:6px 0;
+}
+.receipt-header .contact{
+  font-size:.85rem;color:var(--purple-1);font-weight:600;margin-top:4px;
+}
+.invoice-badge{
+  display:inline-block;padding:6px 20px;
+  background:linear-gradient(135deg,var(--purple-1),var(--purple-3));
+  color:var(--gold-2);font-size:.7rem;font-weight:700;
+  letter-spacing:2.5px;border-radius:20px;
+  border:1.5px solid var(--gold-1);margin-top:10px;
+  box-shadow:0 4px 12px rgba(74,20,140,.3);
+}
+
+.receipt-meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;
+}
+.meta-card{
+  background:linear-gradient(135deg,#fef9e7,#fffdf7);
+  border:1px solid rgba(212,175,55,.4);
+  border-left:3px solid var(--gold-1);
+  padding:10px 14px;border-radius:8px;
+}
+.meta-card .label{
+  font-size:.65rem;color:var(--purple-1);font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;
+}
+.meta-card .value{
+  font-size:.88rem;font-weight:700;color:#1a1a2e;
+  font-family:'Playfair Display',serif;
+}
+
+.customer-info{
+  background:linear-gradient(135deg,rgba(74,20,140,.06),rgba(212,175,55,.06));
+  border:1px solid rgba(74,20,140,.15);
+  border-radius:10px;padding:12px 16px;margin-bottom:16px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.customer-info .info-block .label{
+  font-size:.65rem;color:var(--purple-1);font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;
+}
+.customer-info .info-block .value{
+  font-size:.95rem;font-weight:600;color:#1a1a2e;
+}
+
+.receipt table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  margin-bottom:16px;font-size:.85rem;
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 4px 12px rgba(74,20,140,.1);
+}
+.receipt table thead{
+  background:linear-gradient(135deg,var(--purple-1),var(--purple-3));
+}
+.receipt table thead th{
+  color:var(--gold-2);padding:12px 12px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;font-size:.75rem;
+  border-bottom:2px solid var(--gold-1);
+}
+.receipt table thead th:first-child{text-align:left;}
+.receipt table thead th:nth-child(2){text-align:center;}
+.receipt table thead th:nth-child(3),
+.receipt table thead th:nth-child(4){text-align:right;}
+
+.receipt table tbody td{
+  padding:11px 12px;background:#fff;
+  border-bottom:1px solid rgba(212,175,55,.2);color:#1a1a2e;
+}
+.receipt table tbody tr:nth-child(even) td{background:#fffaf0;}
+.receipt table tbody tr:last-child td{border-bottom:none;}
+
+.receipt table tbody td:first-child{text-align:left;font-weight:600;}
+.receipt table tbody td:nth-child(2){text-align:center;}
+.receipt table tbody td:nth-child(3){text-align:right;}
+.receipt table tbody td:nth-child(4){text-align:right;font-weight:700;color:var(--purple-1);}
+
+.receipt-total{
+  background:linear-gradient(135deg,#fffaf0 0%,#fef3c7 50%,#fffaf0 100%);
+  border:2.5px solid var(--gold-1);border-radius:12px;
+  padding:18px 24px;margin-bottom:18px;text-align:center;position:relative;
+  box-shadow:0 6px 20px rgba(212,175,55,.3), inset 0 0 0 2px rgba(255,255,255,.7);
+}
+.receipt-total::before,.receipt-total::after{
+  content:"❖";position:absolute;top:50%;
+  transform:translateY(-50%);color:var(--gold-3);font-size:16px;
+}
+.receipt-total::before{left:14px;}
+.receipt-total::after{right:14px;}
+.receipt-total .total-label{
+  font-size:.75rem;letter-spacing:3px;color:var(--purple-1);
+  font-weight:700;text-transform:uppercase;margin-bottom:4px;
+}
+.receipt-total .total-amount{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;
+  background:linear-gradient(90deg,var(--purple-1),var(--gold-3),var(--purple-1));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:1px;
+}
+
+.qr-footer-section{
+  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;
+  margin-top:16px;padding-top:16px;
+  border-top:2px dashed rgba(212,175,55,.5);
+}
+.qr-box{
+  background:#fff;padding:8px;border-radius:10px;
+  border:2px solid var(--gold-1);
+  box-shadow:0 4px 12px rgba(74,20,140,.15);
+}
+.qr-box #qrcode{display:flex;align-items:center;justify-content:center;width:90px;height:90px;}
+.qr-box #qrcode img,.qr-box #qrcode canvas{width:90px !important;height:90px !important;}
+.qr-label{
+  text-align:center;font-size:.65rem;color:var(--purple-1);
+  font-weight:600;letter-spacing:1px;margin-top:4px;text-transform:uppercase;
+}
+.receipt-footer{text-align:center;font-size:.82rem;color:#475569;}
+.receipt-footer .thanks{
+  font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;
+  color:var(--purple-1);margin-bottom:8px;letter-spacing:.5px;
+}
+.receipt-footer .owner-info{font-size:.8rem;line-height:1.6;color:#475569;}
+.receipt-footer .owner-info b{color:var(--purple-1);}
+.signature-line{
+  display:inline-block;margin-top:8px;padding-top:5px;
+  border-top:1.5px solid var(--gold-1);font-size:.7rem;
+  letter-spacing:2px;text-transform:uppercase;color:var(--gold-3);font-weight:600;
+}
+.upi-payment-card{
+  margin-top:18px;
+  padding:20px;
+  text-align:center;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff8dc,#fef3c7);
+  border:2px solid var(--gold-1);
+  box-shadow:0 8px 25px rgba(212,175,55,.35);
+}
+
+.upi-payment-card h3{
+  color:var(--purple-1);
+  margin-bottom:5px;
+}
+
+.upi-payment-card p{
+  color:#666;
+  margin-bottom:15px;
+}
+
+#upiQRCode{
+  display:flex;
+  justify-content:center;
+  margin:15px 0;
+}
+
+.upi-amount{
+  font-size:1.1rem;
+  font-weight:700;
+  color:var(--purple-1);
+  margin-bottom:10px;
+}
+
+.upi-id-box{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+#upiIdText{
+  padding:10px 15px;
+  background:#fff;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-weight:600;
+}
+
+/* ===============================================================
+   HISTORY SECTION
+   =============================================================== */
+.history-section{margin-top:25px;}
+.search-bar{
+  width:100%;padding:12px 16px;border-radius:10px;
+  border:1.5px solid rgba(74,20,140,.2);
+  background:rgba(255,255,255,.85);
+  font-size:.92rem;margin-bottom:12px;outline:none;transition:.25s;
+}
+body.dark .search-bar{
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(212,175,55,.25);color:#f1e6ff;
+}
+.search-bar:focus{
+  border-color:var(--gold-1);
+  box-shadow:0 0 0 3px rgba(212,175,55,.2);
+}
+.history-list{max-height:340px;overflow-y:auto;padding-right:5px;}
+.history-card{
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:10px;
+  padding:14px 16px;margin-bottom:10px;
+  background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(254,243,199,.5));
+  border:1px solid rgba(212,175,55,.35);
+  border-left:4px solid var(--purple-1);
+  border-radius:12px;transition:.25s;
+}
+.history-card:hover{
+  transform:translateX(4px);box-shadow:0 6px 18px rgba(74,20,140,.2);
+  border-left-color:var(--gold-1);
+}
+body.dark .history-card{
+  background:linear-gradient(135deg,rgba(74,20,140,.25),rgba(212,175,55,.08));
+  border-color:rgba(212,175,55,.25);
+}
+.history-card .hc-top{
+  display:flex;align-items:center;gap:8px;
+  font-weight:700;color:var(--purple-1);font-size:.95rem;margin-bottom:4px;
+}
+body.dark .history-card .hc-top{color:var(--gold-2);}
+.history-card .receipt-no-badge{
+  background:linear-gradient(135deg,var(--gold-1),var(--gold-2));
+  color:var(--purple-dark);padding:2px 8px;border-radius:6px;
+  font-size:.7rem;font-weight:700;letter-spacing:.5px;
+}
+.history-card .hc-details{
+  font-size:.78rem;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:12px;
+}
+.history-card .hc-amount{font-weight:700;color:var(--gold-3);font-size:.9rem;}
+.history-actions{display:flex;gap:6px;}
+
+.history-list::-webkit-scrollbar{width:8px;}
+.history-list::-webkit-scrollbar-track{background:rgba(74,20,140,.05);border-radius:6px;}
+.history-list::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--purple-1),var(--gold-1));border-radius:6px;
+}
+
+/* ===============================================================
+   BACKUP SECTION
+   =============================================================== */
+.backup-row{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px;
+  background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(74,20,140,.05));
+  border:1px dashed rgba(212,175,55,.4);border-radius:10px;
+}
+.backup-row .backup-label{
+  flex:1;font-size:.8rem;color:var(--muted);
+  display:flex;align-items:center;gap:6px;font-style:italic;min-width:200px;
+}
+
+/* ===============================================================
+   ANIMATIONS
+   =============================================================== */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-15px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+
+/* ===============================================================
+   PRINT
+   =============================================================== */
+@media print{
+  body{background:#fff !important;padding:0;}
+  body::before{display:none;}
+  .navbar,.form-panel,.history-section,.btn-row,.no-print{display:none !important;}
+  .main-container{display:block;}
+  .preview-panel{position:static;overflow:visible;}
+  .receipt-preview{height:auto;overflow:visible;padding:0;}
+  .receipt-scale{transform:none;width:100%;margin-left:0;}
+  .preview-card.card{box-shadow:none;border:none;background:#fff;padding:0;}
+  .preview-card.card::before{display:none;}
+  .receipt{border:3px double var(--gold-1);box-shadow:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar">
+  <div class="brand">
+    <div class="brand-logo">ॐ</div>
+    <div class="brand-text">
+      <h1>Om Jewellers and Enterprises</h1>
+      <small>✦ Utensils &amp; Jewellery ✦ Premium Billing ✦</small>
+    </div>
+  </div>
+  <div class="nav-actions">
+    <button class="toggle-btn" id="darkToggle">🌙 Dark Mode</button>
+  </div>
+</header>
+
+<!-- ===================== MAIN LAYOUT (FORM 1.7fr | PREVIEW 1fr) ===================== -->
+<div class="main-container">
+
+  <!-- LEFT: BILLING FORM PANEL (Wider) -->
+  <div class="form-panel">
+    <section class="card form-card">
+
+      <!-- Customer Information -->
+      <h2>Customer Information</h2>
+      <div class="form-grid three">
+        <div class="field">
+          <label>Customer Name</label>
+          <input type="text" id="custName" placeholder="Enter customer name"/>
+        </div>
+        <div class="field">
+          <label>Customer Phone</label>
+          <input type="tel" id="custPhone" placeholder="10-digit mobile" maxlength="15"/>
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input type="date" id="billDate"/>
+        </div>
+      </div>
+
+      <!-- Product Add -->
+      <h2 style="margin-top:18px;">Add Product</h2>
+      <div class="form-grid four">
+        <div class="field">
+          <label>Product</label>
+          <select id="productSelect">
+            <option value="">-- Select Product --</option>
+            <option>Thali</option>
+            <option>Plate</option>
+            <option>Katori</option>
+            <option>Glass</option>
+            <option>Spoon</option>
+            <option>Fork</option>
+            <option>Bowl</option>
+            <option>Jug</option>
+            <option>Tray</option>
+            <option>Jewellery Item</option>
+            <option value="__custom__">Custom...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Custom Product Name</label>
+          <input type="text" id="customProduct" placeholder="Optional custom name"/>
+        </div>
+        <div class="field">
+          <label>Quantity</label>
+          <input type="number" id="prodQty" min="1" value="1"/>
+        </div>
+        <div class="field">
+          <label>Price (Rs.)</label>
+          <input type="number" id="prodPrice" min="0" step="0.01" placeholder="0.00"/>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="addProductBtn">➕ Add Product</button>
+      </div>
+
+      <!-- Product List -->
+      <h2 style="margin-top:22px;">Items</h2>
+      <div class="products-list" id="productsList">
+        <p class="empty-msg">No products added yet.</p>
+      </div>
+
+      <!-- Grand Total -->
+      <div class="grand-total-box">
+        <span>✦ Grand Total ✦</span>
+        <span id="grandTotal">Rs. 0.00</span>
+      </div>
+
+      <div class="upi-payment-card">
+  <h3>📱 Scan & Pay Instantly</h3>
+  <p>GPay • PhonePe • Paytm • BHIM</p>
+
+  <div id="upiQRCode"></div>
+
+  <div class="upi-amount">
+    Amount: <span id="upiAmount">Rs. 0.00</span>
+  </div>
+
+  <div class="upi-id-box">
+    <span id="upiIdText">mandal8980manoj@okicici</span>
+    <button class="btn btn-sm btn-primary" onclick="copyUPI()">
+      Copy UPI
+    </button>
+  </div>
+
+  <small>🔒 Secure UPI Payment</small>
+</div>
+
+      <!-- Action Buttons -->
+      <div class="btn-row" style="margin-top:18px;">
+        <button class="btn btn-success" id="generateBtn">🧾 Generate Receipt</button>
+        <button class="btn btn-info" id="printBtn">🖨️ Print Receipt</button>
+        <button class="btn btn-warning" id="pdfBtn">📄 Download PDF</button>
+        <button class="btn btn-wa" id="waBtn">💬 Share on WhatsApp</button>
+        <button class="btn btn-danger" id="clearBtn">🗑️ Clear Form</button>
+      </div>
+
+      <!-- BACKUP SECTION -->
+      <h2 style="margin-top:25px;">Backup &amp; Restore</h2>
+      <div class="backup-row">
+        <div class="backup-label">💾 Export or Import all your receipt data as JSON</div>
+        <button class="btn btn-gold btn-sm" id="exportBtn">⬇️ Export</button>
+        <button class="btn btn-primary btn-sm" id="importBtn">⬆️ Import</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;"/>
+      </div>
+
+      <!-- HISTORY SECTION -->
+      <div class="history-section">
+        <h2>Receipt History</h2>
+        <input type="text" class="search-bar" id="searchHistory" placeholder="🔍 Search by customer name or receipt number..."/>
+        <div class="history-list" id="historyList">
+          <p class="empty-msg">No receipts saved yet.</p>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- RIGHT: STICKY RECEIPT PREVIEW PANEL (Narrower, Scaled) -->
+  <div class="preview-panel">
+    <section class="card preview-card">
+      <h2 class="no-print">Live Receipt Preview</h2>
+      <div class="receipt-preview">
+        <div class="receipt-scale">
+          <div class="receipt" id="receipt">
+
+            <!-- HEADER -->
+            <div class="receipt-header">
+              <div class="om-symbol">ॐ</div>
+              <h1>Om Jewellers and Enterprises</h1>
+              <div class="shop-tagline">✦ Utensils &amp; Jewellery ✦</div>
+              <div class="gold-divider"></div>
+              <p class="address">Shop No. 5, Durga Complex,<br/>Shivpur Crossing,<br/>Varanasi, Uttar Pradesh</p>
+              <p class="contact">📞 Contact: 9616924921</p>
+              <div class="invoice-badge">TAX INVOICE / CASH MEMO</div>
+            </div>
+
+            <!-- META -->
+            <div class="receipt-meta">
+              <div class="meta-card">
+                <div class="label">Receipt No.</div>
+                <div class="value" id="rcptNo">--</div>
+              </div>
+              <div class="meta-card">
+                <div class="label">Date &amp; Time</div>
+                <div class="value" id="rcptDate">--</div>
+              </div>
+            </div>
+
+            <!-- CUSTOMER INFO -->
+            <div class="customer-info">
+              <div class="info-block">
+                <div class="label">Customer Name</div>
+                <div class="value" id="rcptCustName">--</div>
+              </div>
+              <div class="info-block">
+                <div class="label">Customer Phone</div>
+                <div class="value" id="rcptCustPhone">--</div>
+              </div>
+            </div>
+
+            <!-- PRODUCTS -->
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="rcptItems">
+                <tr><td colspan="4" style="text-align:center;color:#94a3b8;font-style:italic;">No items added</td></tr>
+              </tbody>
+            </table>
+
+            <!-- GRAND TOTAL -->
+            <div class="receipt-total">
+              <div class="total-label">Total Amount</div>
+              <div class="total-amount" id="rcptGrandTotal">Rs. 0.00</div>
+            </div>
+
+            <!-- QR + FOOTER -->
+            <div class="qr-footer-section">
+              <div>
+                <div class="qr-box">
+                  <div id="qrcode"></div>
+                </div>
+                <div class="qr-label">Scan</div>
+              </div>
+              <div class="receipt-footer">
+                <div class="thanks">🙏 Thank You For Visiting 🙏</div>
+                <div class="gold-divider" style="margin:8px 0;"></div>
+                <div class="owner-info">
+                  <b>Owner:</b> Manoj Kumar Mandal<br/>
+                  <b>Contact:</b> 9415263319
+                </div>
+                <div class="signature-line">Authorized Signature</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<script>
+/* =================================================================
+   OM JEWELLERS AND ENTERPRISES - PREMIUM BILLING SOFTWARE
+   ================================================================= */
+
+let products = [];
+let editIndex = -1;
+let currentReceiptNo = generateReceiptNumber();
+let qrInstance = null;
+
+const $ = (id) => document.getElementById(id);
+
+window.addEventListener('DOMContentLoaded', () => {
+  $('billDate').valueAsDate = new Date();
+
+  $('addProductBtn').addEventListener('click', addProduct);
+  $('generateBtn').addEventListener('click', generateReceipt);
+  $('printBtn').addEventListener('click', printReceipt);
+  $('pdfBtn').addEventListener('click', downloadPDF);
+  $('waBtn').addEventListener('click', shareWhatsApp);
+  $('clearBtn').addEventListener('click', clearForm);
+  $('darkToggle').addEventListener('click', toggleDark);
+  $('searchHistory').addEventListener('input', renderHistory);
+  $('exportBtn').addEventListener('click', exportHistory);
+  $('importBtn').addEventListener('click', ()=>$('importFile').click());
+  $('importFile').addEventListener('change', importHistory);
+
+  ['custName','custPhone','billDate'].forEach(id=>{
+    $(id).addEventListener('input', updatePreview);
+  });
+
+  $('productSelect').addEventListener('change',(e)=>{
+    if(e.target.value === '__custom__') $('customProduct').focus();
+  });
+
+  if(localStorage.getItem('darkMode') === '1'){
+    document.body.classList.add('dark');
+    $('darkToggle').innerHTML = '☀️ Light Mode';
+  }
+
+  renderHistory();
+  updatePreview();
+});
+
+function generateReceiptNumber(){
+  let counter = parseInt(localStorage.getItem('receiptCounter') || '1000', 10);
+  counter++;
+  localStorage.setItem('receiptCounter', counter);
+  return 'OJE-' + counter;
+}
+
+function getDateTime(){
+  const d = new Date();
+  return d.toLocaleDateString('en-IN') + ' ' + d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+}
+
+function fmt(n){ return 'Rs. ' + Number(n).toFixed(2); }
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function addProduct(){
+  const select = $('productSelect').value;
+  const custom = $('customProduct').value.trim();
+  const qty = parseFloat($('prodQty').value);
+  const price = parseFloat($('prodPrice').value);
+
+  let name = custom || (select && select !== '__custom__' ? select : '');
+
+  if(!name){ alert('Please select or enter a product name.'); return; }
+  if(!qty || qty <= 0){ alert('Please enter a valid quantity.'); return; }
+  if(isNaN(price) || price < 0){ alert('Please enter a valid price.'); return; }
+
+  const product = { name, qty, price, total: qty * price };
+
+  if(editIndex >= 0){
+    products[editIndex] = product;
+    editIndex = -1;
+    $('addProductBtn').innerHTML = '➕ Add Product';
+  } else {
+    products.push(product);
+  }
+
+  $('productSelect').value = '';
+  $('customProduct').value = '';
+  $('prodQty').value = '1';
+  $('prodPrice').value = '';
+
+  renderProducts();
+  updatePreview();
+}
+
+function renderProducts(){
+  const list = $('productsList');
+  if(products.length === 0){
+    list.innerHTML = '<p class="empty-msg">No products added yet.</p>';
+    return;
+  }
+  list.innerHTML = products.map((p,i)=>`
+    <div class="product-item">
+      <div class="pname">${escapeHtml(p.name)}</div>
+      <div>Qty: <b>${p.qty}</b></div>
+      <div>${fmt(p.price)}</div>
+      <div class="ptotal">${fmt(p.total)}</div>
+      <div class="product-actions">
+        <button class="btn btn-warning btn-sm" onclick="editProduct(${i})">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="removeProduct(${i})">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function editProduct(i){
+  const p = products[i];
+  const dropdownOptions = ['Thali','Plate','Katori','Glass','Spoon','Fork','Bowl','Jug','Tray','Jewellery Item'];
+  if(dropdownOptions.includes(p.name)){
+    $('productSelect').value = p.name;
+    $('customProduct').value = '';
+  } else {
+    $('productSelect').value = '__custom__';
+    $('customProduct').value = p.name;
+  }
+  $('prodQty').value = p.qty;
+  $('prodPrice').value = p.price;
+  editIndex = i;
+  $('addProductBtn').innerHTML = '💾 Update Product';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function removeProduct(i){
+  if(confirm('Remove this product?')){
+    products.splice(i,1);
+    renderProducts();
+    updatePreview();
+  }
+}
+
+window.editProduct = editProduct;
+window.removeProduct = removeProduct;
+
+function updatePreview(){
+  $('rcptNo').textContent = currentReceiptNo;
+  $('rcptDate').textContent = getDateTime();
+  $('rcptCustName').textContent = $('custName').value.trim() || '--';
+  $('rcptCustPhone').textContent = $('custPhone').value.trim() || '--';
+
+  const tbody = $('rcptItems');
+  if(products.length === 0){
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8;font-style:italic;">No items added</td></tr>';
+  } else {
+    tbody.innerHTML = products.map(p=>`
+      <tr>
+        <td>${escapeHtml(p.name)}</td>
+        <td>${p.qty}</td>
+        <td>${fmt(p.price)}</td>
+        <td>${fmt(p.total)}</td>
+      </tr>
+    `).join('');
+  }
+
+  const grand = products.reduce((s,p)=>s+p.total,0);
+  $('grandTotal').textContent = fmt(grand);
+  $('rcptGrandTotal').textContent = fmt(grand);
+updateUPIQRCode(grand);
+  updateQRCode(grand);
+}
+
+function buildQRText(grand){
+  return [
+    'Om Jewellers and Enterprises',
+    'Receipt No: ' + currentReceiptNo,
+    'Customer: ' + ($('custName').value.trim() || '--'),
+    'Total: Rs. ' + Number(grand).toFixed(2),
+    'Shop Contact: 9616924921'
+  ].join('\n');
+}
+function updateUPIQRCode(grand){
+  const target = document.getElementById("upiQRCode");
+
+  if(!target) return;
+
+  target.innerHTML = "";
+
+  const upiLink =
+    `upi://pay?pa=mandal8980manoj@okicici` +
+    `&pn=Om Jewellers and Enterprises` +
+    `&am=${grand.toFixed(2)}` +
+    `&cu=INR` +
+    `&tn=${currentReceiptNo}`;
+
+  new QRCode(target,{
+    text: upiLink,
+    width:160,
+    height:160,
+    colorDark:"#4a148c",
+    colorLight:"#ffffff",
+    correctLevel:QRCode.CorrectLevel.H
+  });
+
+  document.getElementById("upiAmount").textContent =
+    "Rs. " + grand.toFixed(2);
+}
+
+function copyUPI(){
+  navigator.clipboard.writeText(
+    "mandal8980manoj@okicici"
+  );
+  alert("UPI ID copied!");
+}
+
+function updateQRCode(grand){
+
+   
+  const target = $('qrcode');
+  target.innerHTML = '';
+  qrInstance = new QRCode(target, {
+    text: buildQRText(grand),
+    width: 90, height: 90,
+    colorDark: '#4a148c',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
+function getQRDataURL(grand){
+  return new Promise((resolve)=>{
+    const tmp = document.createElement('div');
+    tmp.style.position='absolute';tmp.style.left='-9999px';
+    document.body.appendChild(tmp);
+    new QRCode(tmp,{
+      text: buildQRText(grand),
+      width:200,height:200,
+      colorDark:'#4a148c',colorLight:'#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+    setTimeout(()=>{
+      const canvas = tmp.querySelector('canvas');
+      const img = tmp.querySelector('img');
+      let dataURL = '';
+      if(canvas) dataURL = canvas.toDataURL('image/png');
+      else if(img) dataURL = img.src;
+      document.body.removeChild(tmp);
+      resolve(dataURL);
+    },80);
+  });
+}
+
+function generateReceipt(){
+  const name = $('custName').value.trim();
+  const phone = $('custPhone').value.trim();
+  if(!name){ alert('Please enter customer name.'); return; }
+  if(products.length === 0){ alert('Please add at least one product.'); return; }
+
+  const receipt = {
+    no: currentReceiptNo,
+    dateTime: getDateTime(),
+    date: $('billDate').value,
+    customer: name,
+    phone: phone,
+    products: JSON.parse(JSON.stringify(products)),
+    total: products.reduce((s,p)=>s+p.total,0)
+  };
+
+  const history = JSON.parse(localStorage.getItem('receiptHistory') || '[]');
+  const idx = history.findIndex(r=>r.no === receipt.no);
+  if(idx >= 0) history[idx] = receipt;
+  else history.unshift(receipt);
+  localStorage.setItem('receiptHistory', JSON.stringify(history));
+
+  renderHistory();
+  alert('✅ Receipt ' + receipt.no + ' generated & saved successfully!');
+}
+
+function printReceipt(){ window.print(); }
+
+async function downloadPDF(){
+  if(products.length === 0){ alert('Please add products first.'); return; }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p','mm','a4');
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+
+  doc.setTextColor(230, 220, 240);
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(180);
+  doc.text('OM', pageWidth/2, pageHeight/2 + 30, {align:'center', angle:0});
+
+  doc.setFontSize(40);
+  doc.setTextColor(245,238,220);
+  doc.text('*', 25, 80);
+  doc.text('*', pageWidth-25, 100);
+  doc.text('*', 30, pageHeight-90);
+  doc.text('*', pageWidth-35, pageHeight-110);
+
+  doc.setFillColor(74,20,140);
+  doc.rect(0,0,pageWidth,42,'F');
+  doc.setFillColor(212,175,55);
+  doc.rect(0,42,pageWidth,1.5,'F');
+
+  doc.setTextColor(247,215,116);
+  doc.setFontSize(22);
+  doc.setFont('helvetica','bold');
+  doc.text('Om Jewellers and Enterprises', pageWidth/2, 16, {align:'center'});
+
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(8);
+  doc.setFont('helvetica','italic');
+  doc.text('* * *   UTENSILS  &  JEWELLERY   * * *', pageWidth/2, 22, {align:'center'});
+
+  doc.setFontSize(9);
+  doc.setFont('helvetica','normal');
+  doc.text('Shop No. 5, Durga Complex, Shivpur Crossing, Varanasi, Uttar Pradesh', pageWidth/2, 30, {align:'center'});
+  doc.text('Contact: 9616924921', pageWidth/2, 36, {align:'center'});
+
+  doc.setFillColor(212,175,55);
+  doc.roundedRect(pageWidth/2 - 35, 48, 70, 8, 2, 2, 'F');
+  doc.setTextColor(74,20,140);
+  doc.setFontSize(9);
+  doc.setFont('helvetica','bold');
+  doc.text('TAX INVOICE / CASH MEMO', pageWidth/2, 53.5, {align:'center'});
+
+  let y = 62;
+  doc.setDrawColor(212,175,55);
+  doc.setLineWidth(0.4);
+
+  doc.setFillColor(254,249,231);
+  doc.roundedRect(14, y, (pageWidth-28)/2 - 3, 16, 2, 2, 'FD');
+  doc.setTextColor(74,20,140);
+  doc.setFontSize(7);
+  doc.setFont('helvetica','bold');
+  doc.text('RECEIPT NO.', 18, y+5);
+  doc.setTextColor(30,30,40);
+  doc.setFontSize(11);
+  doc.text(currentReceiptNo, 18, y+12);
+
+  doc.setFillColor(254,249,231);
+  doc.roundedRect(pageWidth/2 + 3, y, (pageWidth-28)/2 - 3, 16, 2, 2, 'FD');
+  doc.setTextColor(74,20,140);
+  doc.setFontSize(7);
+  doc.setFont('helvetica','bold');
+  doc.text('DATE & TIME', pageWidth/2 + 7, y+5);
+  doc.setTextColor(30,30,40);
+  doc.setFontSize(10);
+  doc.text(getDateTime(), pageWidth/2 + 7, y+12);
+
+  y = 82;
+  doc.setFillColor(248,242,255);
+  doc.setDrawColor(74,20,140);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(14, y, pageWidth-28, 18, 2, 2, 'FD');
+
+  doc.setTextColor(74,20,140);
+  doc.setFontSize(7);
+  doc.setFont('helvetica','bold');
+  doc.text('CUSTOMER NAME', 18, y+5);
+  doc.text('CUSTOMER PHONE', pageWidth/2 + 4, y+5);
+
+  doc.setTextColor(30,30,40);
+  doc.setFontSize(11);
+  doc.setFont('helvetica','bold');
+  doc.text($('custName').value.trim() || '--', 18, y+13);
+  doc.text($('custPhone').value.trim() || '--', pageWidth/2 + 4, y+13);
+
+  const tableStartY = 106;
+  const body = products.map(p=>[
+    p.name,
+    p.qty.toString(),
+    'Rs. ' + Number(p.price).toFixed(2),
+    'Rs. ' + Number(p.total).toFixed(2)
+  ]);
+
+  doc.autoTable({
+    startY: tableStartY,
+    head: [['Product', 'Quantity', 'Price', 'Total']],
+    body: body,
+    theme: 'grid',
+    headStyles: {
+      fillColor: [74,20,140],
+      textColor: [247,215,116],
+      fontStyle: 'bold',
+      fontSize: 10,
+      halign: 'center',
+      cellPadding: 4,
+      lineColor: [212,175,55],
+      lineWidth: 0.4
+    },
+    bodyStyles: {
+      fontSize: 10,
+      textColor: [30,30,40],
+      cellPadding: 4,
+      lineColor: [230,220,200],
+      lineWidth: 0.2
+    },
+    alternateRowStyles: { fillColor: [255,250,240] },
+    columnStyles: {
+      0: { halign: 'left',   cellWidth: 80, fontStyle:'bold' },
+      1: { halign: 'center', cellWidth: 30 },
+      2: { halign: 'right',  cellWidth: 35 },
+      3: { halign: 'right',  cellWidth: 37, textColor:[74,20,140], fontStyle:'bold' }
+    },
+    margin: { left: 14, right: 14 },
+    tableLineColor: [212,175,55],
+    tableLineWidth: 0.4
+  });
+
+  let finalY = doc.lastAutoTable.finalY + 6;
+  const grand = products.reduce((s,p)=>s+p.total,0);
+  updateUPIQRCode(grand);
+
+  doc.setFillColor(254,243,199);
+  doc.setDrawColor(212,175,55);
+  doc.setLineWidth(1);
+  doc.roundedRect(14, finalY, pageWidth-28, 22, 3, 3, 'FD');
+
+  doc.setDrawColor(184,134,11);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(16, finalY+2, pageWidth-32, 18, 2, 2, 'D');
+
+  doc.setTextColor(184,134,11);
+  doc.setFontSize(10);
+  doc.text('*', 20, finalY+13);
+  doc.text('*', pageWidth-22, finalY+13);
+
+  doc.setTextColor(74,20,140);
+  doc.setFontSize(9);
+  doc.setFont('helvetica','bold');
+  doc.text('TOTAL AMOUNT', pageWidth/2, finalY+8, {align:'center'});
+
+  doc.setTextColor(184,134,11);
+  doc.setFontSize(18);
+  doc.setFont('helvetica','bold');
+  doc.text('Rs. ' + Number(grand).toFixed(2), pageWidth/2, finalY+17, {align:'center'});
+
+  finalY += 28;
+
+  try{
+    const qrData = await getQRDataURL(grand);
+    if(qrData) doc.addImage(qrData, 'PNG', 18, finalY, 28, 28);
+  }catch(e){console.warn('QR PDF skipped:',e);}
+
+  doc.setDrawColor(212,175,55);
+  doc.setLineWidth(0.5);
+  doc.line(50, finalY+4, pageWidth-14, finalY+4);
+
+  doc.setTextColor(74,20,140);
+  doc.setFontSize(13);
+  doc.setFont('helvetica','bold');
+  doc.text('Thank You For Visiting!', (50+pageWidth-14)/2, finalY+12, {align:'center'});
+
+  doc.setTextColor(80,80,100);
+  doc.setFontSize(9);
+  doc.setFont('helvetica','normal');
+  doc.text('Owner: Manoj Kumar Mandal', (50+pageWidth-14)/2, finalY+19, {align:'center'});
+  doc.text('Contact: 9415263319', (50+pageWidth-14)/2, finalY+24, {align:'center'});
+
+  doc.setTextColor(74,20,140);
+  doc.setFontSize(7);
+  doc.setFont('helvetica','bold');
+  doc.text('SCAN ME', 32, finalY+31, {align:'center'});
+
+  doc.setDrawColor(212,175,55);
+  doc.setLineWidth(0.4);
+  doc.line(pageWidth-70, pageHeight-20, pageWidth-14, pageHeight-20);
+  doc.setTextColor(184,134,11);
+  doc.setFontSize(8);
+  doc.setFont('helvetica','italic');
+  doc.text('Authorized Signature', pageWidth-42, pageHeight-15, {align:'center'});
+
+  doc.setFillColor(74,20,140);
+  doc.rect(0,pageHeight-6,pageWidth,6,'F');
+  doc.setFillColor(212,175,55);
+  doc.rect(0,pageHeight-7.5,pageWidth,1.5,'F');
+
+  doc.save('Receipt-' + currentReceiptNo + '.pdf');
+}
+
+function shareWhatsApp(){
+  const phone = $('custPhone').value.trim();
+  const name  = $('custName').value.trim();
+  if(!phone){ alert('Please enter customer phone number.'); return; }
+  if(products.length === 0){ alert('Please add at least one product.'); return; }
+
+  let digits = phone.replace(/\D/g,'');
+  if(digits.length === 10) digits = '91' + digits;
+
+  const grand = products.reduce((s,p)=>s+p.total,0);
+
+  const msg =
+`🛕 *OM JEWELLERS AND ENTERPRISES* 🛕
+_✦ Utensils & Jewellery ✦_
+
+━━━━━━━━━━━━━━━━━━━━
+🧾 *Receipt No:* ${currentReceiptNo}
+👤 *Customer:* ${name || '--'}
+📅 *Date:* ${getDateTime()}
+━━━━━━━━━━━━━━━━━━━━
+
+🛍️ *PURCHASED ITEMS:*
+${products.map((p,i)=>`${i+1}. ${p.name}
+   Qty: ${p.qty} × Rs. ${p.price.toFixed(2)} = *Rs. ${p.total.toFixed(2)}*`).join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━
+💰 *TOTAL AMOUNT: Rs. ${grand.toFixed(2)}*
+━━━━━━━━━━━━━━━━━━━━
+
+🙏 *Thank You For Visiting!* 🙏
+We appreciate your business.
+
+👤 *Owner:* Manoj Kumar Mandal
+📞 *Contact:* 9415263319
+🏬 *Shop:* 9616924921
+
+_Shop No. 5, Durga Complex,_
+_Shivpur Crossing, Varanasi, UP_`;
+
+  const url = `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+function clearForm(){
+  if(!confirm('Clear all form data?')) return;
+  $('custName').value = '';
+  $('custPhone').value = '';
+  $('billDate').valueAsDate = new Date();
+  $('productSelect').value = '';
+  $('customProduct').value = '';
+  $('prodQty').value = '1';
+  $('prodPrice').value = '';
+  products = [];
+  editIndex = -1;
+  currentReceiptNo = generateReceiptNumber();
+  $('addProductBtn').innerHTML = '➕ Add Product';
+  renderProducts();
+  updatePreview();
+}
+
+function renderHistory(){
+  const history = JSON.parse(localStorage.getItem('receiptHistory') || '[]');
+  const query = ($('searchHistory').value || '').trim().toLowerCase();
+  const filtered = query
+    ? history.filter(r => r.customer.toLowerCase().includes(query) || r.no.toLowerCase().includes(query))
+    : history;
+
+  const list = $('historyList');
+  if(filtered.length === 0){
+    list.innerHTML = '<p class="empty-msg">No receipts found.</p>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(r=>`
+    <div class="history-card">
+      <div>
+        <div class="hc-top">
+          <span class="receipt-no-badge">${escapeHtml(r.no)}</span>
+          <span>${escapeHtml(r.customer)}</span>
+        </div>
+        <div class="hc-details">
+          <span>📅 ${escapeHtml(r.dateTime)}</span>
+          <span>📞 ${escapeHtml(r.phone || '--')}</span>
+          <span class="hc-amount">💰 ${fmt(r.total)}</span>
+        </div>
+      </div>
+      <div class="history-actions">
+        <button class="btn btn-info btn-sm" onclick="reopenReceipt('${r.no}')">📂 View</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteHistory('${r.no}')">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function reopenReceipt(no){
+  const history = JSON.parse(localStorage.getItem('receiptHistory') || '[]');
+  const r = history.find(x=>x.no === no);
+  if(!r) return;
+  $('custName').value = r.customer;
+  $('custPhone').value = r.phone;
+  if(r.date) $('billDate').value = r.date;
+  products = JSON.parse(JSON.stringify(r.products));
+  currentReceiptNo = r.no;
+  renderProducts();
+  updatePreview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function deleteHistory(no){
+  if(!confirm('Delete this receipt from history?')) return;
+  let history = JSON.parse(localStorage.getItem('receiptHistory') || '[]');
+  history = history.filter(x=>x.no !== no);
+  localStorage.setItem('receiptHistory', JSON.stringify(history));
+  renderHistory();
+}
+
+window.reopenReceipt = reopenReceipt;
+window.deleteHistory = deleteHistory;
+
+function exportHistory(){
+  const history = JSON.parse(localStorage.getItem('receiptHistory') || '[]');
+  const counter = localStorage.getItem('receiptCounter') || '1000';
+  if(history.length === 0){
+    if(!confirm('No receipts to export. Continue anyway?')) return;
+  }
+  const data = {
+    shop: 'Om Jewellers and Enterprises',
+    exportedAt: new Date().toISOString(),
+    receiptCounter: counter,
+    receipts: history
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'OJE-Backup-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  alert('✅ Backup exported successfully!');
+}
+
+function importHistory(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const data = JSON.parse(ev.target.result);
+      if(!data.receipts || !Array.isArray(data.receipts)){
+        alert('❌ Invalid backup file format.');
+        return;
+      }
+      const mode = confirm('Click OK to MERGE with existing history.\nClick Cancel to REPLACE all existing history.');
+      let merged = data.receipts;
+      if(mode){
+        const existing = JSON.parse(localStorage.getItem('receiptHistory') || '[]');
+        const map = new Map();
+        [...existing, ...data.receipts].forEach(r=>map.set(r.no, r));
+        merged = Array.from(map.values()).sort((a,b)=>(b.no||'').localeCompare(a.no||''));
+      }
+      localStorage.setItem('receiptHistory', JSON.stringify(merged));
+      if(data.receiptCounter){
+        const cur = parseInt(localStorage.getItem('receiptCounter')||'1000',10);
+        const imp = parseInt(data.receiptCounter,10);
+        if(imp > cur) localStorage.setItem('receiptCounter', imp);
+      }
+      renderHistory();
+      alert('✅ Backup imported successfully! (' + data.receipts.length + ' receipts)');
+    }catch(err){
+      alert('❌ Failed to read backup: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  localStorage.setItem('darkMode', isDark ? '1' : '0');
+  $('darkToggle').innerHTML = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+}
+</script>
+
+</body>
+</html>
